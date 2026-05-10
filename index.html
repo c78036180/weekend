@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunch Roulette | Premium Random Recommender</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-background">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fa-solid fa-utensils"></i>
+                <h1>Lunch Roulette</h1>
+            </div>
+            <p class="subtitle">결정장애를 위한 완벽한 점심 추천</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Filter Section -->
+            <section class="panel filter-panel glass">
+                <h2><i class="fa-solid fa-sliders"></i> 내 취향 설정</h2>
+                
+                <div class="form-group">
+                    <label>📍 위치</label>
+                    <div class="input-with-btn">
+                        <input type="text" id="location-input" placeholder="예: 강남역, 역삼역">
+                        <button class="icon-btn" title="내 위치"><i class="fa-solid fa-location-crosshairs"></i></button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>🍱 카테고리 (다중 선택 가능)</label>
+                    <div class="checkbox-group" id="category-group">
+                        <label class="custom-checkbox"><input type="checkbox" value="Korean"> <span>한식</span></label>
+                        <label class="custom-checkbox"><input type="checkbox" value="Chinese"> <span>중식</span></label>
+                        <label class="custom-checkbox"><input type="checkbox" value="Japanese"> <span>일식</span></label>
+                        <label class="custom-checkbox"><input type="checkbox" value="Western"> <span>양식</span></label>
+                        <label class="custom-checkbox"><input type="checkbox" value="Asian"> <span>아시안</span></label>
+                        <label class="custom-checkbox"><input type="checkbox" value="Fastfood"> <span>패스트푸드</span></label>
+                        <label class="custom-checkbox"><input type="checkbox" value="Cafe"> <span>카페/간식</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>💰 1인당 예산: <span id="price-display">전체</span></label>
+                    <input type="range" id="price-range" min="0" max="30000" step="5000" value="30000">
+                    <div class="range-labels">
+                        <span>상관없음</span>
+                        <span>3만원 이하</span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>🚶 이동 거리</label>
+                        <select id="distance-select">
+                            <option value="any">상관없음</option>
+                            <option value="5">도보 5분 이내</option>
+                            <option value="10">도보 10분 이내</option>
+                            <option value="15">도보 15분 이내</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>🎯 식사 목적</label>
+                        <select id="vibe-select">
+                            <option value="any">상관없음</option>
+                            <option value="solo">혼밥</option>
+                            <option value="team">회식/팀점심</option>
+                            <option value="date">데이트</option>
+                            <option value="quick">빨리 식사</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="spin-btn" class="primary-btn glow-btn">
+                    <i class="fa-solid fa-dice"></i> 룰렛 돌리기
+                </button>
+            </section>
+
+            <!-- Slot Machine Section -->
+            <section id="slot-section" class="panel slot-panel glass hidden">
+                <div class="slot-machine">
+                    <div class="slot-window">
+                        <div class="slot-reel" id="slot-reel">
+                            <!-- Items injected by JS -->
+                        </div>
+                    </div>
+                    <div class="slot-overlay-top"></div>
+                    <div class="slot-overlay-bottom"></div>
+                    <div class="slot-indicator"><i class="fa-solid fa-caret-right"></i></div>
+                </div>
+                <p id="slot-message" class="slot-message">운명의 메뉴를 고르는 중...</p>
+            </section>
+
+            <!-- Results Section -->
+            <section id="result-section" class="panel result-panel hidden">
+                <h2 class="result-title"><i class="fa-solid fa-crown"></i> 오늘의 당첨 메뉴</h2>
+                <div id="winner-card-container" class="winner-container">
+                    <!-- Winner card injected here -->
+                </div>
+                
+                <h3 class="alt-title mt-4 hidden" id="alt-title">이런 곳은 어때요?</h3>
+                <div id="alt-cards-container" class="alt-cards-grid">
+                    <!-- Alternative cards injected here -->
+                </div>
+                
+                <div class="actions-row mt-4">
+                    <button id="retry-btn" class="secondary-btn"><i class="fa-solid fa-rotate-right"></i> 다시 뽑기</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
